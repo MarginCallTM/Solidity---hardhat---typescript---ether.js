@@ -13,9 +13,51 @@
     </div>
     <button class="connect_btn">Connect Wallet</button>
     <div id="info"></div>
-    <button onclick="readName()">Afficher le nom du token</button>
-    <button onclick="transferTokens()">Transférer des tokens</button>
-    <button class="claim_btn">Claim your tokens</button>
+
+    <div class="actions">
+      <button onclick="readName()">Afficher le nom du token</button>
+      <button onclick="transferTokens()">Transférer des tokens</button>
+      <button class="claim_btn">Claim your tokens</button>
+    </div>
+
+    <!-- Nouvelle section pour l'achat de tokens -->
+    <div class="token-purchase">
+      <h3>Acheter des tokens</h3>
+      <label for="token-amount">Montant de tokens à acheter:</label>
+      <div>
+        <input type="number" id="token-amount" min="1" placeholder="Quantité" />
+        <button id="buy-tokens-btn">Acheter des tokens</button>
+      </div>
+      <div id="purchase-info"></div>
+    </div>
+
+    <!-- Nouvelle section pour les statistiques du token -->
+    <div class="token-stats">
+      <h3>Statistiques du Token</h3>
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-label">Supply Maximale</div>
+          <div class="stat-value" id="max-supply">--</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Supply Totale</div>
+          <div class="stat-value" id="total-supply">--</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Tokens Brûlés</div>
+          <div class="stat-value" id="burned-tokens">--</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">% Brûlé</div>
+          <div class="stat-value" id="burned-percentage">--</div>
+        </div>
+      </div>
+      <button class="refresh-stats-btn" id="refresh-stats">
+        Rafraîchir les statistiques
+      </button>
+    </div>
+
+    <!-- Scripts -->
     <script type="module" src="./src/main.ts"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -10,7 +10,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
  */
 contract CandyToken is ERC20, Ownable {
     uint256 public constant MAX_SUPPLY = 100 * 10 ** 18; // 100 tokens max
-
+    uint256 public mintable_amount = MAX_SUPPLY;
     mapping(address => bool) public hasClaimed;
 
     constructor() ERC20("CandyToken", "CNDY") Ownable(msg.sender) {}
@@ -20,16 +20,20 @@ contract CandyToken is ERC20, Ownable {
         _mint(to, amount);
     }
 
-    function buyTokens(address buyer, uint256 amount) external onlyOwner {
+    function publicBuyTokens(uint256 amount) external {
+        buyTokens(msg.sender, amount);
+    }
+
+    function buyTokens(address buyer, uint256 amount) public onlyOwner {
         require(buyer != address(0), "Invalid buyer");
         require(amount > 0, "Amount must be greater than zero");
         require(totalSupply() + amount <= MAX_SUPPLY, "Max supply reached");
-
+        require(amount <= mintable_amount);
         uint256 burnAmount = amount / 10; // 10% burn automatique
         uint256 mintAmount = amount;
 
         _mint(buyer, mintAmount);
-
+        mintable_amount -= amount;
         if (burnAmount > 0) {
             _burn(buyer, burnAmount);
         }
@@ -49,5 +53,9 @@ contract CandyToken is ERC20, Ownable {
 
         hasClaimed[msg.sender] = true;
         _mint(msg.sender, 5 * 10 ** decimals());
+    }
+
+    function mintableAmount() public view returns (uint256) {
+        return MAX_SUPPLY - totalSupply();
     }
 }

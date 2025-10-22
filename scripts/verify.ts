@@ -1,7 +1,7 @@
 import { run } from "hardhat";
 
 async function main() {
-  const contractAddress = "0x37bCCa4642f636a9206e09eaD7Dd3c40Da2bf8Ef";
+  const contractAddress = "0xC669e17a94430226A0bD60626Bf821B9f5471954";
 
   try {
     await run("verify:verify", {

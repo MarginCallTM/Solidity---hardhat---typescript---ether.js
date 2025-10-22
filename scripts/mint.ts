@@ -2,7 +2,7 @@ import { ethers } from "hardhat";
 
 async function main() {
   const [deployer] = await ethers.getSigners(); // Owner
-  const tokenAddress = "0x37bCCa4642f636a9206e09eaD7Dd3c40Da2bf8Ef"; // Ton adresse déployée
+  const tokenAddress = "0xC669e17a94430226A0bD60626Bf821B9f5471954"; // Ton adresse déployée
 
   const contract = await ethers.getContractAt("CandyToken", tokenAddress);
 
